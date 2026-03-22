@@ -3,131 +3,201 @@
 # Faq Section
 --------------------------------------------------------------*/
 .faq {
-  .faq-card {
-    height: 100%;
-    padding: 40px;
-    background-color: color-mix(in srgb, var(--default-color), transparent 96%);
-    border-radius: 8px;
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-    text-align: center;
+  .faq-item {
+    margin-bottom: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
-    i {
-      font-size: 48px;
-      color: var(--accent-color);
-      margin-bottom: 20px;
-      display: block;
+    &:last-child {
+      border-bottom: none;
     }
 
-    h3 {
-      font-size: 24px;
-      margin-bottom: 15px;
-    }
-
-    p {
-      margin-bottom: 25px;
-      font-size: 15px;
-      line-height: 24px;
-      color: color-mix(in srgb, var(--default-color), transparent 30%);
-    }
-
-    .btn-primary {
-      padding: 8px 20px;
-      font-size: 16px;
-      font-weight: 500;
-      background-color: var(--accent-color);
-      border-color: var(--accent-color);
-      color: var(--contrast-color);
-
-      &:hover {
-        background-color: color-mix(in srgb, var(--accent-color), transparent 20%);
-        border-color: color-mix(in srgb, var(--accent-color), transparent 20%);
-      }
-    }
-  }
-
-  .faq-list {
-    padding: 0;
-
-    .faq-item {
-      position: relative;
-      margin-bottom: 25px;
-      padding: 30px;
-      background-color: var(--surface-color);
-      border-radius: 8px;
-      border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-      cursor: pointer;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-
-      h3 {
-        font-size: 18px;
-        line-height: 28px;
-        font-weight: 600;
-        padding-right: 40px;
-        margin-bottom: 0;
-        position: relative;
-        cursor: pointer;
-      }
-
-      .faq-content {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition: 0.3s ease-in-out;
-        visibility: hidden;
-        opacity: 0;
-
-        p {
-          margin-bottom: 0;
-          font-size: 15px;
-          line-height: 24px;
-          overflow: hidden;
+    &.faq-active {
+      .faq-header {
+        .faq-number {
+          color: var(--accent-color);
+          font-weight: 500;
         }
-      }
 
-      .faq-toggle {
-        position: absolute;
-        right: 30px;
-        top: 30px;
-        font-size: 24px;
-        color: var(--accent-color);
-        transition: transform 0.2s ease;
-      }
-
-      &.faq-active {
-        h3 {
+        h4 {
           color: var(--accent-color);
         }
 
-        .faq-content {
-          grid-template-rows: 1fr;
-          visibility: visible;
-          opacity: 1;
-          padding-top: 15px;
-        }
-
         .faq-toggle {
-          transform: rotate(45deg);
+          color: var(--accent-color);
+          transform: rotate(0deg);
+
+          i.bi-plus {
+            opacity: 0;
+            transform: rotate(90deg);
+          }
+
+          i.bi-dash {
+            opacity: 1;
+            transform: rotate(0deg);
+          }
+        }
+      }
+
+      .faq-content {
+        grid-template-rows: 1fr;
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+
+    &:not(.faq-active) {
+      .faq-header {
+        .faq-toggle {
+          i.bi-plus {
+            opacity: 1;
+            transform: rotate(0deg);
+          }
+
+          i.bi-dash {
+            opacity: 0;
+            transform: rotate(-90deg);
+          }
         }
       }
     }
-  }
 
-  @media (max-width: 768px) {
-    .faq-list {
-      .faq-item {
-        padding: 20px;
+    .faq-header {
+      display: flex;
+      align-items: center;
+      padding: 40px 0;
+      cursor: pointer;
+      gap: 0;
+      transition: all 0.3s ease;
 
-        h3 {
-          font-size: 16px;
-          line-height: 24px;
+      &:hover {
+        .faq-number {
+          transform: scale(1.1);
         }
 
         .faq-toggle {
-          right: 20px;
-          top: 20px;
-          font-size: 20px;
+          transform: scale(1.1);
+        }
+      }
+
+      .faq-number {
+        flex-shrink: 0;
+        width: 80px;
+        font-family: var(--heading-font);
+        font-size: 1.1rem;
+        font-weight: 300;
+        color: color-mix(in srgb, var(--default-color), transparent 50%);
+        transition: all 0.3s ease;
+        letter-spacing: -0.02em;
+      }
+
+      h4 {
+        flex: 1;
+        margin: 0;
+        font-family: var(--heading-font);
+        font-size: 1.25rem;
+        font-weight: 300;
+        color: var(--heading-color);
+        transition: all 0.3s ease;
+        line-height: 1.5;
+        letter-spacing: -0.01em;
+        margin-right: 20px;
+      }
+
+      .faq-toggle {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: color-mix(in srgb, var(--default-color), transparent 40%);
+        font-size: 18px;
+        transition: all 0.3s ease;
+        position: relative;
+
+        i {
+          position: absolute;
+          transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+      }
+    }
+
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      visibility: hidden;
+      opacity: 0;
+
+      .content-inner {
+        padding: 0 80px 40px 80px;
+        overflow: hidden;
+
+        p {
+          margin: 0;
+          color: color-mix(in srgb, var(--default-color), transparent 25%);
+          line-height: 1.8;
+          font-size: 1rem;
+          font-weight: 300;
+        }
+      }
+    }
+
+    @media (max-width: 768px) {
+      .faq-header {
+        padding: 30px 0;
+
+        .faq-number {
+          width: 60px;
+          font-size: 1rem;
+        }
+
+        h4 {
+          font-size: 1.1rem;
+          margin-right: 15px;
+        }
+
+        .faq-toggle {
+          width: 20px;
+          height: 20px;
+          font-size: 16px;
+        }
+      }
+
+      .faq-content {
+        .content-inner {
+          padding: 0 60px 30px 60px;
+
+          p {
+            font-size: 0.95rem;
+          }
+        }
+      }
+    }
+
+    @media (max-width: 576px) {
+      .faq-header {
+        padding: 25px 0;
+
+        .faq-number {
+          width: 50px;
+          font-size: 0.9rem;
+        }
+
+        h4 {
+          font-size: 1rem;
+          margin-right: 10px;
+        }
+      }
+
+      .faq-content {
+        .content-inner {
+          padding: 0 50px 25px 50px;
+
+          p {
+            font-size: 0.9rem;
+          }
         }
       }
     }

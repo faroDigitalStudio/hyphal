@@ -1,82 +1,126 @@
 # hyphalWebsite
 ## Business webpage for Hyphal Health Co.
-## TBH @ [hyphalhealth.com](https://hyphalhealth.com/), from github page @ [hyphalHealth.github.io](https://hyphalHealth.github.io)
+## Live @ [hyphalhealth.com](https://hyphalhealth.com/) | GitHub Pages @ [hyphalHealth.github.io](https://hyphalHealth.github.io)
 
-**Version: 0.0.1**
+**Version: 0.1.0**
 
-### Table of Contents
+---
+
+## Table of Contents
 * [Structure of the Site](#structure-of-the-site)
-    * [Layout](#layout)
-    * [Features](#features)
+  * [Layout](#layout)
+  * [Features](#features)
 * [Planning](#planning)
 * [Updates](#updates)
 
-### Structure of the Site
-The Hyphal Health website is designed to provide visitors with valuable information about medicinal mushrooms, while also encouraging them to make purchases or inquiries. To achieve this dual purpose, we've designed a multipage website that allows for easy navigation and information consumption.
+---
 
-The homepage provides a clear overview of Hyphal Health's mission and products, with direct links to the product pages for those who are ready to make a purchase. The navigation bar at the top of the site is fixed, making it easy for users to move around the site quickly.
+## Structure of the Site
 
-In addition to product pages, we've included a blog section on the site. This section allows Hyphal Health to establish itself as an authority in the medicinal mushroom space, providing visitors with educational content and the latest news in the industry. This not only helps to attract and retain visitors, but it also provides opportunities to optimize the site for search engines.
+The Hyphal Health website is designed as a **conversion-focused brand hub** that introduces functional mushrooms in a clear, approachable way while directing users toward purchase.
 
-Overall, the structure of the Hyphal Health website is intended to provide a seamless user experience while also achieving business objectives. It's designed to provide information, establish authority, and ultimately drive conversions.
+The current architecture prioritizes:
+- **clarity of products and benefits**
+- **simple navigation**
+- **direct conversion via external checkout (Square)**
 
-#### Layout
+The homepage establishes the brand, communicates the value of functional mushrooms, and funnels users into product categories. Each product category page provides a focused, customer-facing overview of benefits and product types, with clear calls-to-action to purchase.
+
+The site is intentionally lightweight at this stage to support fast iteration, with deeper content (research, blog, R&D) planned as the brand expands.
+
+---
+
+### Layout
+
 * homepage
-  * overview of mission and products
-  * links to product pages
-    * photos of product
-    * explanation of benefits
-    * price
-    * add to cart
-    * reviews
-* blog
-  * educational content
-  * latest industry news
-  * company / product announcements
-  * rolling validation of claims
-* research
-  * pdf library
-  * links to organizations
+  * brand positioning + value proposition
+  * product category overview
+  * benefits of functional mushrooms
+  * FAQ + trust-building elements
+  * direct links to shop
 
-#### Features
-* shopping cart
-* payment processing
-* customer reviews
-* research library
-* fixed NavBar
+* product category pages
+  * Daily Support
+  * Sips & Mixes
+  * Foods
+  * Pets
+  * each includes:
+    * simplified product overview
+    * benefit-driven messaging
+    * research links (where applicable)
+    * strong CTA → external shop
+
+* planned (future expansion)
+  * blog
+    * educational content
+    * mushroom science + applications
+    * company updates
+  * research / R&D
+    * curated studies (e.g. Lion’s Mane, blends, pet health)
+    * internal experimentation + validation
+    * potential Hyphal Space / innovation tie-ins
+
+---
+
+### Features
+
+* fixed navigation bar
+* responsive Bootstrap layout
+* category-based product navigation
+* external checkout via Square
+* CTA-driven product pages
+* research linking (Google Sheets)
+* SEO meta + Open Graph tags
+* Google Analytics integration
 * social media links
-* Hyphal Health Co. color palette, used throughout site:
-	- ![#XXXXXX](https://placehold.it/15/XXXXX/000000?text=+) `#XXXXXX`
-	- ![#XXXXXX](https://placehold.it/15/XXXXX/000000?text=+) `#XXXXXX`
-	- ![#XXXXXX](https://placehold.it/15/XXXXX/000000?text=+) `#XXXXXX`
-* contact form
-* blog and announcements
 
-### Planning
+---
+
+## Planning
+
+### Completed
 - [x] set up repo
 - [x] create organization
-- [x] set up github page
-- [x] acquire hyphalhealh.com domain
-- [x] configure DNS
+- [x] set up GitHub Pages
+- [x] acquire domain + configure DNS
 - [x] SSL certificate
 - [x] bootstrap with template
-- [ ] customize as needed
-- [ ] home page
-- [ ] product page [template]
-- [ ] space for customer reviews
-- [ ] blog page
-- [ ] research page
-- [ ] shopping cart
-- [ ] copy & content
-- [ ] payment gateway integration
-- [ ] create GA property
-- [ ] link Google Analytics
-- [ ] set up contact form
-- [ ] set up google recaptcha
+- [x] full homepage redesign
+- [x] product category architecture
+- [x] build 4 product category pages
+- [x] unify global styling (CSS cleanup, remove inline styles)
+- [x] consistent typography + font loading across pages
+- [x] integrate external shop (Square)
+- [x] implement conversion-focused CTAs
+- [x] add research links (Rise, Rest, Pets)
+- [x] Google Analytics setup
+- [x] refine product visuals and media
+- [x] add Lion’s Mane research integration on homepage
 
-### Updates
-#### v0.0.1. [[PENDING]]
-* bootstraped
-* configured CNAME
-* create Google Analytics property
-* **MILESTONE: *Initial Commit***
+### In Progress / Next
+- [ ] improve benefit communication (icons, microcopy)
+- [ ] optional category-level shop routing (instead of global shop link)
+
+### Future Expansion
+- [ ] blog section (education + SEO)
+- [ ] research / R&D hub
+- [ ] internal product pages (if moving off Square)
+- [ ] customer reviews / testimonials
+- [ ] email capture / newsletter
+- [ ] contact form + reCAPTCHA
+- [ ] performance optimization (images, lazy loading)
+
+---
+
+## Updates
+
+### v0.1.0
+* full transition from template → branded site
+* redesigned homepage with clear positioning and improved UX
+* built and deployed 4 product category pages
+* simplified product experience with direct purchase flow
+* unified styling across all pages (fonts, buttons, layout)
+* integrated research-backed positioning (blends + pet products)
+* removed unnecessary template components and complexity
+
+**MILESTONE: Branded site live and conversion-ready**
